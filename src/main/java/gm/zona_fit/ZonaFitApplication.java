@@ -54,7 +54,7 @@ public class ZonaFitApplication implements CommandLineRunner {
 		2. Buscar cliente
 		3. Agregar cliente
 		4. Modificar cliente
-		5.  Eliminar cliente
+		5. Eliminar cliente
 		6. Salir
 		Elige una opcion:\s""");
 		return Integer.parseInt(consola.nextLine());
@@ -68,6 +68,31 @@ public class ZonaFitApplication implements CommandLineRunner {
 				logger.info(nl + "--- Listado de clientes ---");
 				List<Cliente> clientes = clienteServicio.listarCliente();
 				clientes.forEach(cliente -> logger.info(cliente.toString() + nl));
+			}
+			case 2 -> {
+				logger.info(nl + "--- Buscar cliente por id: ---" + nl);
+				logger.info("id cliente a buscar: ");
+				var idCliente = Integer.parseInt(consola.nextLine());
+				Cliente cliente = clienteServicio.buscarClientePorId(idCliente);
+				if (cliente != null)
+					logger.info("Cliente encontrado: " + cliente + nl);
+				else
+					logger.info("cliente no encontrado: " + cliente + nl);
+			}
+			case 3 -> {
+				logger.info(nl + "---Agregar cliente ---" + nl);
+				logger.info("Nombre: ");
+				var nombre = consola.nextLine();
+				logger.info("Apellido: ");
+				var apellido = consola.nextLine();
+				logger.info("Membresia: ");
+				var membresia = Integer.parseInt(consola.nextLine());
+				var cliente = new Cliente();
+				cliente.setNombre(nombre);
+				cliente.setApellido(apellido);
+				cliente.setMembresia(membresia);
+				clienteServicio.guardarCliente(cliente); //con esto ya se guarda la informacion en la base de datos
+				logger.info("Cliente agregado: " + cliente + nl);
 			}
 		}
 		return salir;
